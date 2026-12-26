@@ -2,6 +2,7 @@ import warnings
 import numpy as np
 import pandas as pd
 import streamlit as st
+from ortak import dosya_oku, ornek_veri, alt_bilgi_html, tasima_notu
 import io
 import plotly.graph_objects as go
 import plotly.figure_factory as ff
@@ -13,11 +14,12 @@ warnings.filterwarnings("ignore")
 # SAYFA AYARLARI
 # ─────────────────────────────────────────
 st.set_page_config(
-    page_title="İstatistik Analiz Paketi | M. Sabri Doğruyol",
+    page_title="İstatistik Analiz Paketi | Mustafa Sabri Doğruyol",
     page_icon=None,
     layout="wide",
     initial_sidebar_state="expanded",
 )
+tasima_notu(st)
 
 # ─────────────────────────────────────────
 # COUNTER
@@ -37,105 +39,105 @@ st.markdown("""
 #MainMenu { display: none !important; }
 footer    { display: none !important; }
 
-.stApp { background-color: #0b1520; color: #e8f0f8; }
+.stApp { background-color: #0E1526; color: #F3F3F4; }
 
 [data-testid="stSidebar"] {
-    background-color: #0f1d2b !important;
-    border-right: 1px solid rgba(79,195,247,0.15);
+    background-color: #121B30 !important;
+    border-right: 1px solid rgba(176,141,87,0.15);
 }
-[data-testid="stSidebar"] * { color: #e8f0f8 !important; }
+[data-testid="stSidebar"] * { color: #F3F3F4 !important; }
 [data-testid="stSidebar"] .stSelectbox > div > div {
-    background: #132233 !important;
-    border-color: rgba(79,195,247,0.3) !important;
+    background: #18223A !important;
+    border-color: rgba(176,141,87,0.3) !important;
 }
 
 .stTabs [data-baseweb="tab-list"] {
-    background-color: #0f1d2b;
-    border-bottom: 1px solid rgba(79,195,247,0.2);
+    background-color: #121B30;
+    border-bottom: 1px solid rgba(176,141,87,0.2);
     gap: 4px;
 }
 .stTabs [data-baseweb="tab"] {
     background-color: transparent;
-    color: #7ab8d4 !important;
+    color: #A4A7AA !important;
     border: 1px solid transparent;
     border-radius: 4px 4px 0 0;
     padding: 8px 20px;
     font-size: 13px;
 }
 .stTabs [aria-selected="true"] {
-    background-color: #132233 !important;
-    color: #4fc3f7 !important;
-    border-color: rgba(79,195,247,0.3) !important;
-    border-bottom-color: #132233 !important;
+    background-color: #18223A !important;
+    color: #CDAE7A !important;
+    border-color: rgba(176,141,87,0.3) !important;
+    border-bottom-color: #18223A !important;
 }
 
 [data-testid="stDataFrame"] {
-    border: 1px solid rgba(79,195,247,0.2);
+    border: 1px solid rgba(176,141,87,0.2);
     border-radius: 4px;
 }
 [data-testid="stDataFrame"] th {
-    background-color: #132233 !important;
-    color: #4fc3f7 !important;
-    border-bottom: 1px solid rgba(79,195,247,0.3) !important;
+    background-color: #18223A !important;
+    color: #CDAE7A !important;
+    border-bottom: 1px solid rgba(176,141,87,0.3) !important;
     font-size: 12px;
 }
 [data-testid="stDataFrame"] td {
-    color: #e8f0f8 !important;
-    background-color: #0f1d2b !important;
-    border-color: rgba(79,195,247,0.1) !important;
+    color: #F3F3F4 !important;
+    background-color: #121B30 !important;
+    border-color: rgba(176,141,87,0.1) !important;
     font-size: 13px;
 }
 [data-testid="stDataFrame"] tr:hover td {
-    background-color: #132233 !important;
+    background-color: #18223A !important;
 }
 
 .stButton > button {
-    background-color: #1a6a7a;
-    color: #e8f0f8;
-    border: 1px solid rgba(79,195,247,0.3);
+    background-color: #3A4D7A;
+    color: #F3F3F4;
+    border: 1px solid rgba(176,141,87,0.3);
     border-radius: 3px;
     font-size: 12px;
     letter-spacing: 1px;
 }
 .stButton > button:hover {
-    background-color: #4fc3f7;
-    color: #0b1520;
+    background-color: #CDAE7A;
+    color: #0E1526;
 }
 [data-testid="stDownloadButton"] > button {
     background-color: transparent;
-    color: #4fc3f7;
-    border: 1px solid rgba(79,195,247,0.4);
+    color: #CDAE7A;
+    border: 1px solid rgba(176,141,87,0.4);
     border-radius: 3px;
     font-size: 12px;
 }
 .stSelectbox > div > div {
-    background-color: #132233 !important;
-    border-color: rgba(79,195,247,0.3) !important;
-    color: #e8f0f8 !important;
+    background-color: #18223A !important;
+    border-color: rgba(176,141,87,0.3) !important;
+    color: #F3F3F4 !important;
 }
 [data-testid="stFileUploader"] {
-    background-color: #132233;
-    border: 1px dashed rgba(79,195,247,0.3);
+    background-color: #18223A;
+    border: 1px dashed rgba(176,141,87,0.3);
     border-radius: 4px;
 }
-h1, h2, h3, h4 { color: #e8f0f8 !important; font-weight: 500; }
-.stMarkdown p, .stMarkdown li { color: #c8dce8 !important; line-height: 1.8; }
-.stMarkdown strong { color: #e8f0f8 !important; }
+h1, h2, h3, h4 { color: #F3F3F4 !important; font-weight: 500; }
+.stMarkdown p, .stMarkdown li { color: #D6D7DA !important; line-height: 1.8; }
+.stMarkdown strong { color: #F3F3F4 !important; }
 .stMarkdown blockquote {
-    border-left: 3px solid #1a6a7a;
-    background: rgba(26,106,122,0.1);
+    border-left: 3px solid #3A4D7A;
+    background: rgba(58,77,122,0.1);
     padding: 8px 16px;
     border-radius: 0 4px 4px 0;
-    color: #7ab8d4 !important;
+    color: #A4A7AA !important;
 }
-hr { border-color: rgba(79,195,247,0.15) !important; }
+hr { border-color: rgba(176,141,87,0.15) !important; }
 [data-testid="stAlert"] {
-    background-color: #132233 !important;
-    border-color: rgba(79,195,247,0.3) !important;
-    color: #e8f0f8 !important;
+    background-color: #18223A !important;
+    border-color: rgba(176,141,87,0.3) !important;
+    color: #F3F3F4 !important;
 }
-[data-testid="stMetricValue"] { color: #4fc3f7 !important; font-size: 22px !important; }
-[data-testid="stMetricLabel"] { color: #7ab8d4 !important; font-size: 11px !important; }
+[data-testid="stMetricValue"] { color: #CDAE7A !important; font-size: 22px !important; }
+[data-testid="stMetricLabel"] { color: #A4A7AA !important; font-size: 11px !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -154,28 +156,28 @@ def get_profile_img():
 _prof_b64 = get_profile_img()
 _prof_html = (
     f'<img src="data:image/png;base64,{_prof_b64}" style="'
-    'width:52px;height:52px;border-radius:50%;border:2px solid rgba(79,195,247,0.4);'
+    'width:52px;height:52px;border-radius:50%;border:2px solid rgba(176,141,87,0.4);'
     'object-fit:cover;object-position:center top;">'
-) if _prof_b64 else '<div style="width:52px;height:52px;border-radius:50%;background:#1a6a7a;border:2px solid rgba(79,195,247,0.4);"></div>'
+) if _prof_b64 else '<div style="width:52px;height:52px;border-radius:50%;background:#3A4D7A;border:2px solid rgba(176,141,87,0.4);"></div>'
 
 st.markdown(f"""
-<div style="padding:32px 0 24px 0;border-bottom:1px solid rgba(79,195,247,0.15);margin-bottom:24px;">
+<div style="padding:32px 0 24px 0;border-bottom:1px solid rgba(176,141,87,0.15);margin-bottom:24px;">
     <div style="display:flex;align-items:center;gap:16px;margin-bottom:8px;">
         {_prof_html}
         <div>
-            <div style="font-size:22px;font-weight:600;color:#e8f0f8;letter-spacing:-0.3px;">
+            <div style="font-size:22px;font-weight:600;color:#F3F3F4;letter-spacing:-0.3px;">
                 İstatistik Analiz Paketi
             </div>
-            <div style="font-size:12px;color:#7ab8d4;letter-spacing:2px;text-transform:uppercase;margin-top:2px;">
-                M. Sabri Doğruyol &nbsp;·&nbsp; msabridogruyol.com
+            <div style="font-size:12px;color:#A4A7AA;letter-spacing:2px;text-transform:uppercase;margin-top:2px;">
+                Mustafa Sabri Doğruyol &nbsp;·&nbsp; msabridogruyol.com
             </div>
         </div>
     </div>
     <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
-        <span style="font-size:11px;color:#4fc3f7;border:1px solid rgba(79,195,247,0.25);padding:3px 10px;border-radius:2px;letter-spacing:1px;">Tanımlayıcı</span>
-        <span style="font-size:11px;color:#4fc3f7;border:1px solid rgba(79,195,247,0.25);padding:3px 10px;border-radius:2px;letter-spacing:1px;">Hipotez</span>
-        <span style="font-size:11px;color:#4fc3f7;border:1px solid rgba(79,195,247,0.25);padding:3px 10px;border-radius:2px;letter-spacing:1px;">Regresyon</span>
-        <span style="font-size:11px;color:#4fc3f7;border:1px solid rgba(79,195,247,0.25);padding:3px 10px;border-radius:2px;letter-spacing:1px;">Dağılım</span>
+        <span style="font-size:11px;color:#CDAE7A;border:1px solid rgba(176,141,87,0.25);padding:3px 10px;border-radius:2px;letter-spacing:1px;">Tanımlayıcı</span>
+        <span style="font-size:11px;color:#CDAE7A;border:1px solid rgba(176,141,87,0.25);padding:3px 10px;border-radius:2px;letter-spacing:1px;">Hipotez</span>
+        <span style="font-size:11px;color:#CDAE7A;border:1px solid rgba(176,141,87,0.25);padding:3px 10px;border-radius:2px;letter-spacing:1px;">Regresyon</span>
+        <span style="font-size:11px;color:#CDAE7A;border:1px solid rgba(176,141,87,0.25);padding:3px 10px;border-radius:2px;letter-spacing:1px;">Dağılım</span>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -185,21 +187,24 @@ st.markdown(f"""
 # ─────────────────────────────────────────
 with st.sidebar:
     st.markdown("""
-    <div style="padding:16px 0 8px 0;border-bottom:1px solid rgba(79,195,247,0.15);margin-bottom:16px;">
-        <div style="font-size:13px;font-weight:600;color:#e8f0f8;">📊 İstatistik Analiz</div>
-        <div style="font-size:10px;color:#7ab8d4;letter-spacing:2px;margin-top:3px;">M. SABRI DOĞRUYOL</div>
+    <div style="padding:16px 0 8px 0;border-bottom:1px solid rgba(176,141,87,0.15);margin-bottom:16px;">
+        <div style="font-size:13px;font-weight:600;color:#F3F3F4;">📊 İstatistik Analiz</div>
+        <div style="font-size:10px;color:#A4A7AA;letter-spacing:2px;margin-top:3px;">MUSTAFA SABRİ DOĞRUYOL</div>
     </div>
     """, unsafe_allow_html=True)
 
     st.markdown("**Veri Yükle**")
-    uploaded = st.file_uploader("Excel dosyası (.xlsx)", type=["xlsx","xls"],
+    uploaded = st.file_uploader("Excel veya CSV dosyası", type=["xlsx", "xls", "csv"],
                                 label_visibility="collapsed")
+    if st.button("Örnek veriyle dene", key="ornek_yan", width="stretch",
+                 help="Yapay olarak üretilmiş örnek veriyle uygulamayı deneyin."):
+        st.session_state["ornek"] = True
     st.markdown("---")
     alpha = st.selectbox("Anlamlılık Düzeyi (α)", [0.01, 0.05, 0.10], index=1)
     st.markdown("""
-    <div style="font-size:11px;color:#3a5a6a;line-height:1.8;margin-top:8px;">
-        <div style="color:#4fc3f7;font-size:10px;letter-spacing:2px;margin-bottom:8px;">KULLANIM</div>
-        1. Excel dosyasını yükle<br>
+    <div style="font-size:11px;color:#6B6E70;line-height:1.8;margin-top:8px;">
+        <div style="color:#CDAE7A;font-size:10px;letter-spacing:2px;margin-bottom:8px;">KULLANIM</div>
+        1. Excel/CSV dosyasını yükle ya da örnek veriyi aç<br>
         2. Sekme seç<br>
         3. Değişken ve test seç<br>
         4. ▶ Çalıştır butonuna bas
@@ -209,13 +214,25 @@ with st.sidebar:
 # ─────────────────────────────────────────
 # VERİ YÜKLEME
 # ─────────────────────────────────────────
-if uploaded is None:
-    st.info("Sol panelden Excel dosyanızı yükleyin. 1. sütun indeks, diğerleri değişkenler olmalıdır.")
+if uploaded is not None:
+    st.session_state["ornek"] = False
+if uploaded is None and not st.session_state.get("ornek"):
+    st.markdown("**İstatistik Analiz Paketi**, verinizde tanımlayıcı istatistik, hipotez testleri, regresyon ve dağılım analizlerini çalıştırır ve sonuçları otomatik olarak yorumlar.")
+    st.info("Dosya biçimi: 1. sütun gözlem numarası ya da adı, diğer sütunlar sayısal değişkenler. Excel (.xlsx) veya CSV.")
+    if st.button("Örnek veriyle dene", key="ornek_ana", type="primary"):
+        st.session_state["ornek"] = True
+        st.rerun()
+    st.caption("Örnek veri yapay olarak üretilmiştir; gerçek istatistik değildir.")
+    st.markdown(alt_bilgi_html(), unsafe_allow_html=True)
     st.stop()
 
 try:
-    df_raw = pd.read_excel(uploaded, index_col=0)
-    df_raw = df_raw.select_dtypes(include=[np.number])
+    if uploaded is not None:
+        df_raw = dosya_oku(uploaded)
+        VERI_ADI = uploaded.name
+    else:
+        df_raw = ornek_veri()
+        VERI_ADI = "Örnek veri (yapay)"
     if df_raw.empty:
         st.error("Dosyada sayısal sütun bulunamadı.")
         st.stop()
@@ -228,22 +245,22 @@ VAR_NAMES = list(VARIABLES.keys())
 
 with st.sidebar:
     st.markdown("---")
-    st.markdown(f"**Yüklenen:** `{uploaded.name}`")
+    st.markdown(f"**Yüklenen:** `{VERI_ADI}`")
     st.markdown(f"**Gözlem:** {len(df_raw)}  |  **Değişken:** {len(VAR_NAMES)}")
 
 # ─────────────────────────────────────────
 # RENK PALETİ & YARDIMCILAR
 # ─────────────────────────────────────────
-PALETTE = ["#4fc3f7","#1a6a7a","#81c784","#f3b235","#d264c8","#e67832","#e57373","#64b5f6"]
+PALETTE = ["#CDAE7A","#3A4D7A","#81c784","#f3b235","#d264c8","#e67832","#e57373","#64b5f6"]
 LAYOUT  = dict(
-    paper_bgcolor="#0b1520", plot_bgcolor="#0f1d2b",
-    font=dict(color="#e8f0f8", size=11),
-    xaxis=dict(gridcolor="rgba(79,195,247,0.06)", linecolor="rgba(79,195,247,0.15)",
-               tickfont=dict(size=10, color="#7ab8d4")),
-    yaxis=dict(gridcolor="rgba(79,195,247,0.06)", linecolor="rgba(79,195,247,0.15)",
-               tickfont=dict(size=10, color="#7ab8d4")),
-    legend=dict(bgcolor="#132233", bordercolor="rgba(79,195,247,0.2)", borderwidth=1,
-                font=dict(size=10, color="#c8dce8")),
+    paper_bgcolor="#0E1526", plot_bgcolor="#121B30",
+    font=dict(color="#F3F3F4", size=11),
+    xaxis=dict(gridcolor="rgba(176,141,87,0.06)", linecolor="rgba(176,141,87,0.15)",
+               tickfont=dict(size=10, color="#A4A7AA")),
+    yaxis=dict(gridcolor="rgba(176,141,87,0.06)", linecolor="rgba(176,141,87,0.15)",
+               tickfont=dict(size=10, color="#A4A7AA")),
+    legend=dict(bgcolor="#18223A", bordercolor="rgba(176,141,87,0.2)", borderwidth=1,
+                font=dict(size=10, color="#D6D7DA")),
     margin=dict(l=48, r=16, t=24, b=40),
 )
 
@@ -301,25 +318,25 @@ with tab1:
         desc.columns = ["N","Ortalama","Std.Sapma","Varyans","Min","Q1","Medyan",
                          "Q3","Max","Çarpıklık","Basıklık","Eksik","CV (%)"]
         st.subheader("Özet İstatistikler")
-        st.dataframe(desc, use_container_width=True)
+        st.dataframe(desc, width="stretch")
         results_export["Özet"] = desc.reset_index().rename(columns={"index":"Değişken"})
 
         # Korelasyon matrisi
         corr = df_raw.corr().round(3)
         fig_corr = go.Figure(data=go.Heatmap(
             z=corr.values, x=corr.columns.tolist(), y=corr.columns.tolist(),
-            colorscale=[[0,"#0b1520"],[0.5,"#1a6a7a"],[1,"#4fc3f7"]],
+            colorscale=[[0,"#0E1526"],[0.5,"#3A4D7A"],[1,"#CDAE7A"]],
             zmid=0,
             text=corr.values, texttemplate="%{text}",
-            textfont=dict(size=11, color="#e8f0f8"),
+            textfont=dict(size=11, color="#F3F3F4"),
             hovertemplate="%{y} × %{x}: %{z:.3f}<extra></extra>",
             showscale=True,
-            colorbar=dict(tickfont=dict(color="#7ab8d4",size=10),
-                         outlinecolor="rgba(79,195,247,0.2)",outlinewidth=1,thickness=12),
+            colorbar=dict(tickfont=dict(color="#A4A7AA",size=10),
+                         outlinecolor="rgba(176,141,87,0.2)",outlinewidth=1,thickness=12),
         ))
         fig_corr.update_layout(**{**LAYOUT, "height":350})
         st.subheader("Korelasyon Matrisi")
-        st.plotly_chart(fig_corr, use_container_width=True, key=_next_key())
+        st.plotly_chart(fig_corr, width="stretch", key=_next_key())
 
         # Kutu grafikleri
         fig_box = go.Figure()
@@ -332,7 +349,7 @@ with tab1:
             ))
         fig_box.update_layout(**{**LAYOUT, "height":350})
         st.subheader("Kutu Grafikleri")
-        st.plotly_chart(fig_box, use_container_width=True, key=_next_key())
+        st.plotly_chart(fig_box, width="stretch", key=_next_key())
 
         # Histogramlar
         st.subheader("Histogramlar")
@@ -342,14 +359,14 @@ with tab1:
             fig_h = go.Figure(go.Histogram(
                 x=s.values, nbinsx=20,
                 marker_color=PALETTE[i % len(PALETTE)],
-                marker_line_color="#0b1520", marker_line_width=1,
+                marker_line_color="#0E1526", marker_line_width=1,
                 opacity=0.85,
             ))
             fig_h.update_layout(**{**LAYOUT, "height":220,
-                "title":dict(text=var, font=dict(size=12, color="#7ab8d4")),
+                "title":dict(text=var, font=dict(size=12, color="#A4A7AA")),
                 "margin":dict(l=32,r=8,t=40,b=32)})
             with cols[i % len(cols)]:
-                st.plotly_chart(fig_h, use_container_width=True, key=_next_key())
+                st.plotly_chart(fig_h, width="stretch", key=_next_key())
 
         excel_bytes = df_to_excel(results_export)
         st.download_button("⬇️ Excel'e Aktar", data=excel_bytes,
@@ -396,7 +413,7 @@ with tab2:
 """)
             df_res = pd.DataFrame([{"Değişken":var_h,"μ₀":mu0,"Ort.":round(s.mean(),4),
                 "t-stat":round(t_stat,4),"p-value":round(p_val,4),"n":len(s),"Karar":karar(p_val)}])
-            st.dataframe(df_res, use_container_width=True, hide_index=True)
+            st.dataframe(df_res, width="stretch", hide_index=True)
             results_export["t_tek"] = df_res
 
     elif test_h == "Bağımsız İki Örneklem t-Testi (Welch)":
@@ -419,7 +436,7 @@ with tab2:
             df_res = pd.DataFrame([{"Grup 1":var1,"Ort.1":round(s1.mean(),4),
                 "Grup 2":var2,"Ort.2":round(s2.mean(),4),
                 "t-stat":round(t_stat,4),"p-value":round(p_val,4),"Karar":karar(p_val)}])
-            st.dataframe(df_res, use_container_width=True, hide_index=True)
+            st.dataframe(df_res, width="stretch", hide_index=True)
 
             # Grafik
             fig = go.Figure()
@@ -427,7 +444,7 @@ with tab2:
                 fig.add_trace(go.Box(y=sr.values, name=nm,
                     marker_color=PALETTE[i], boxmean=True))
             fig.update_layout(**{**LAYOUT,"height":300})
-            st.plotly_chart(fig, use_container_width=True, key=_next_key())
+            st.plotly_chart(fig, width="stretch", key=_next_key())
             results_export["t_bağımsız"] = df_res
 
     elif test_h == "Bağımlı İki Örneklem t-Testi (Eşleştirilmiş)":
@@ -449,7 +466,7 @@ with tab2:
 """)
             df_res = pd.DataFrame([{"Önce":var1,"Sonra":var2,"Ort.Fark":round(fark.mean(),4),
                 "t-stat":round(t_stat,4),"p-value":round(p_val,4),"n":len(s1),"Karar":karar(p_val)}])
-            st.dataframe(df_res, use_container_width=True, hide_index=True)
+            st.dataframe(df_res, width="stretch", hide_index=True)
             results_export["t_bağımlı"] = df_res
 
     elif test_h == "Tek Yönlü ANOVA":
@@ -481,14 +498,14 @@ with tab2:
                         "Karar":karar(p_adj)})
                 df_res = pd.DataFrame(rows)
                 st.subheader("Post-Hoc (Bonferroni Düzeltmeli)")
-                st.dataframe(df_res, use_container_width=True, hide_index=True)
+                st.dataframe(df_res, width="stretch", hide_index=True)
 
                 fig = go.Figure()
                 for i, var in enumerate(selected_anova):
                     fig.add_trace(go.Box(y=df_raw[var].dropna().values, name=var,
                         marker_color=PALETTE[i % len(PALETTE)], boxmean=True))
                 fig.update_layout(**{**LAYOUT, "height":300})
-                st.plotly_chart(fig, use_container_width=True, key=_next_key())
+                st.plotly_chart(fig, width="stretch", key=_next_key())
                 results_export["ANOVA"] = df_res
 
     elif test_h == "Kruskal-Wallis (Parametrik Olmayan ANOVA)":
@@ -509,7 +526,7 @@ with tab2:
 """)
                 df_res = pd.DataFrame([{"Gruplar":", ".join(selected_kw),
                     "H-stat":round(h_stat,4),"p-value":round(p_val,4),"Karar":karar(p_val)}])
-                st.dataframe(df_res, use_container_width=True, hide_index=True)
+                st.dataframe(df_res, width="stretch", hide_index=True)
                 results_export["KruskalWallis"] = df_res
 
     elif test_h == "Mann-Whitney U Testi":
@@ -525,7 +542,7 @@ with tab2:
             col3.metric("Karar", karar(p_val).replace("🟢","✓").replace("🔴","✗"))
             df_res = pd.DataFrame([{"Grup 1":var1,"Grup 2":var2,
                 "U-stat":round(u_stat,4),"p-value":round(p_val,4),"Karar":karar(p_val)}])
-            st.dataframe(df_res, use_container_width=True, hide_index=True)
+            st.dataframe(df_res, width="stretch", hide_index=True)
             results_export["MannWhitney"] = df_res
 
     elif test_h == "Wilcoxon İşaret Sıralaması":
@@ -541,7 +558,7 @@ with tab2:
             col2.metric("p-value", f"{p_val:.4f}")
             df_res = pd.DataFrame([{"Değişken 1":var1,"Değişken 2":var2,
                 "W-stat":round(w_stat,4),"p-value":round(p_val,4),"Karar":karar(p_val)}])
-            st.dataframe(df_res, use_container_width=True, hide_index=True)
+            st.dataframe(df_res, width="stretch", hide_index=True)
             results_export["Wilcoxon"] = df_res
 
     elif test_h == "Ki-Kare Bağımsızlık Testi":
@@ -561,7 +578,7 @@ with tab2:
             col3.metric("df", dof)
             df_res = pd.DataFrame([{"Değişken 1":var1,"Değişken 2":var2,
                 "χ²":round(chi2_stat,4),"p-value":round(p_val,4),"df":dof,"Karar":karar(p_val)}])
-            st.dataframe(df_res, use_container_width=True, hide_index=True)
+            st.dataframe(df_res, width="stretch", hide_index=True)
             results_export["KiKare"] = df_res
 
     elif test_h == "F-Testi (Varyans Eşitliği)":
@@ -581,7 +598,7 @@ with tab2:
             df_res = pd.DataFrame([{"Grup 1":var1,"Var.1":round(s1.var(),4),
                 "Grup 2":var2,"Var.2":round(s2.var(),4),
                 "F-stat":round(f_stat,4),"p-value":round(p_val,4),"Karar":karar(p_val)}])
-            st.dataframe(df_res, use_container_width=True, hide_index=True)
+            st.dataframe(df_res, width="stretch", hide_index=True)
             results_export["F_varyans"] = df_res
 
     elif test_h == "Levene Testi (Varyans Homojenliği)":
@@ -602,7 +619,7 @@ with tab2:
 """)
                 df_res = pd.DataFrame([{"Gruplar":", ".join(selected_lev),
                     "W-stat":round(w_stat,4),"p-value":round(p_val,4),"Karar":karar(p_val)}])
-                st.dataframe(df_res, use_container_width=True, hide_index=True)
+                st.dataframe(df_res, width="stretch", hide_index=True)
                 results_export["Levene"] = df_res
 
     if results_export:
@@ -671,7 +688,7 @@ with tab3:
                     "Anlamlı": ["✓" if p<=alpha else "✗" for p in model.pvalues],
                 })
                 st.subheader("Katsayı Tablosu")
-                st.dataframe(coef_df, use_container_width=True, hide_index=True)
+                st.dataframe(coef_df, width="stretch", hide_index=True)
 
                 # VIF
                 if len(indep_vars) > 1:
@@ -683,12 +700,12 @@ with tab3:
                     vif_data["Yorum"] = vif_data["VIF"].apply(
                         lambda v: "🟢 Sorun Yok" if v<5 else ("🟡 Orta" if v<10 else "🔴 Yüksek Çoklu Doğrusallık"))
                     st.subheader("VIF (Varyans Enflasyon Faktörü)")
-                    st.dataframe(vif_data, use_container_width=True, hide_index=True)
+                    st.dataframe(vif_data, width="stretch", hide_index=True)
 
                 # Gerçek vs Tahmin grafiği
                 fig_rv = go.Figure()
                 fig_rv.add_trace(go.Scatter(x=model.fittedvalues, y=Y.values,
-                    mode="markers", marker=dict(color="#4fc3f7",size=5,opacity=0.7),
+                    mode="markers", marker=dict(color="#CDAE7A",size=5,opacity=0.7),
                     name="Gözlemler",
                     hovertemplate="Tahmin: %{x:.3f}<br>Gerçek: %{y:.3f}<extra></extra>"))
                 mn, mx = min(model.fittedvalues.min(), Y.min()), max(model.fittedvalues.max(), Y.max())
@@ -697,17 +714,17 @@ with tab3:
                 fig_rv.update_layout(**{**LAYOUT,"height":320,
                     "xaxis_title":"Tahmin Edilen","yaxis_title":"Gerçek"})
                 st.subheader("Gerçek vs Tahmin")
-                st.plotly_chart(fig_rv, use_container_width=True, key=_next_key())
+                st.plotly_chart(fig_rv, width="stretch", key=_next_key())
 
                 # Artık grafiği
                 fig_res = go.Figure()
                 fig_res.add_trace(go.Scatter(x=model.fittedvalues, y=model.resid,
-                    mode="markers", marker=dict(color="#1a6a7a",size=5,opacity=0.7), name="Artıklar"))
-                fig_res.add_hline(y=0, line_color="rgba(79,195,247,0.4)", line_dash="dash")
+                    mode="markers", marker=dict(color="#3A4D7A",size=5,opacity=0.7), name="Artıklar"))
+                fig_res.add_hline(y=0, line_color="rgba(176,141,87,0.4)", line_dash="dash")
                 fig_res.update_layout(**{**LAYOUT,"height":250,
                     "xaxis_title":"Tahmin Edilen","yaxis_title":"Artık"})
                 st.subheader("Artık Grafiği")
-                st.plotly_chart(fig_res, use_container_width=True, key=_next_key())
+                st.plotly_chart(fig_res, width="stretch", key=_next_key())
 
                 results_export["OLS_Katsayılar"] = coef_df
 
@@ -740,15 +757,15 @@ with tab3:
                     "Katsayı (Std.)": reg_model.coef_.round(4),
                 })
                 st.subheader(f"{model_type} Katsayıları (Standardize)")
-                st.dataframe(coef_df, use_container_width=True, hide_index=True)
+                st.dataframe(coef_df, width="stretch", hide_index=True)
 
                 fig_c = go.Figure(go.Bar(
                     x=coef_df["Değişken"], y=coef_df["Katsayı (Std.)"],
-                    marker_color=["#4fc3f7" if v>=0 else "#e57373" for v in coef_df["Katsayı (Std.)"]],
-                    marker_line_color="rgba(79,195,247,0.3)", marker_line_width=1,
+                    marker_color=["#CDAE7A" if v>=0 else "#e57373" for v in coef_df["Katsayı (Std.)"]],
+                    marker_line_color="rgba(176,141,87,0.3)", marker_line_width=1,
                 ))
                 fig_c.update_layout(**{**LAYOUT,"height":280})
-                st.plotly_chart(fig_c, use_container_width=True, key=_next_key())
+                st.plotly_chart(fig_c, width="stretch", key=_next_key())
                 results_export[f"{model_type}_Katsayılar"] = coef_df
 
             elif test_r == "Lojistik Regresyon":
@@ -773,19 +790,19 @@ with tab3:
 
                 coef_df = pd.DataFrame({"Değişken":indep_vars, "Katsayı":lr.coef_[0].round(4)})
                 st.subheader("Katsayılar")
-                st.dataframe(coef_df, use_container_width=True, hide_index=True)
+                st.dataframe(coef_df, width="stretch", hide_index=True)
 
                 # ROC eğrisi
                 fpr, tpr, _ = roc_curve(Y_bin, y_proba)
                 fig_roc = go.Figure()
                 fig_roc.add_trace(go.Scatter(x=fpr, y=tpr, mode="lines",
-                    line=dict(color="#4fc3f7",width=2), name=f"ROC (AUC={auc:.3f})"))
+                    line=dict(color="#CDAE7A",width=2), name=f"ROC (AUC={auc:.3f})"))
                 fig_roc.add_trace(go.Scatter(x=[0,1], y=[0,1], mode="lines",
-                    line=dict(color="#3a5a6a",dash="dash"), name="Rastgele"))
+                    line=dict(color="#6B6E70",dash="dash"), name="Rastgele"))
                 fig_roc.update_layout(**{**LAYOUT,"height":300,
                     "xaxis_title":"FPR","yaxis_title":"TPR"})
                 st.subheader("ROC Eğrisi")
-                st.plotly_chart(fig_roc, use_container_width=True, key=_next_key())
+                st.plotly_chart(fig_roc, width="stretch", key=_next_key())
                 results_export["Lojistik_Katsayılar"] = coef_df
 
             if results_export:
@@ -830,7 +847,7 @@ with tab4:
             df_res = pd.DataFrame(rows)
             st.subheader("Shapiro-Wilk Normallik Testi")
             st.caption(f"H0: Dağılım normaldir  |  α = {alpha}")
-            st.dataframe(df_res, use_container_width=True, hide_index=True)
+            st.dataframe(df_res, width="stretch", hide_index=True)
             results_export["ShapiroWilk"] = df_res
 
         elif test_d == "Normallik — Kolmogorov-Smirnov":
@@ -845,7 +862,7 @@ with tab4:
             df_res = pd.DataFrame(rows)
             st.subheader("Kolmogorov-Smirnov Normallik Testi")
             st.caption(f"H0: Dağılım normaldir  |  α = {alpha}")
-            st.dataframe(df_res, use_container_width=True, hide_index=True)
+            st.dataframe(df_res, width="stretch", hide_index=True)
             results_export["KS"] = df_res
 
         elif test_d == "Normallik — Jarque-Bera":
@@ -860,7 +877,7 @@ with tab4:
             df_res = pd.DataFrame(rows)
             st.subheader("Jarque-Bera Normallik Testi")
             st.caption(f"H0: Dağılım normaldir  |  α = {alpha}")
-            st.dataframe(df_res, use_container_width=True, hide_index=True)
+            st.dataframe(df_res, width="stretch", hide_index=True)
             results_export["JarqueBera"] = df_res
 
         elif test_d == "Normallik — Anderson-Darling":
@@ -875,7 +892,7 @@ with tab4:
             df_res = pd.DataFrame(rows)
             st.subheader("Anderson-Darling Normallik Testi")
             st.caption("H0: Dağılım normaldir")
-            st.dataframe(df_res, use_container_width=True, hide_index=True)
+            st.dataframe(df_res, width="stretch", hide_index=True)
             results_export["AndersonDarling"] = df_res
 
         elif test_d in ("Heteroskedastisite — White Testi","Heteroskedastisite — Breusch-Pagan"):
@@ -917,15 +934,15 @@ with tab4:
                     df_res = pd.DataFrame(rows)
                     st.subheader(f"{'White' if 'White' in test_d else 'Breusch-Pagan'} Heteroskedastisite Testi")
                     st.caption("H0: Artıklar homoskedastiktir (sabit varyans)")
-                    st.dataframe(df_res, use_container_width=True, hide_index=True)
+                    st.dataframe(df_res, width="stretch", hide_index=True)
 
                     # Artık vs Tahmin
                     fig_r = go.Figure(go.Scatter(x=fit.fittedvalues, y=fit.resid**2,
-                        mode="markers", marker=dict(color="#4fc3f7",size=5,opacity=0.6)))
-                    fig_r.add_hline(y=0, line_color="rgba(79,195,247,0.3)", line_dash="dash")
+                        mode="markers", marker=dict(color="#CDAE7A",size=5,opacity=0.6)))
+                    fig_r.add_hline(y=0, line_color="rgba(176,141,87,0.3)", line_dash="dash")
                     fig_r.update_layout(**{**LAYOUT,"height":260,
                         "xaxis_title":"Tahmin Edilen","yaxis_title":"Artık²"})
-                    st.plotly_chart(fig_r, use_container_width=True, key=_next_key())
+                    st.plotly_chart(fig_r, width="stretch", key=_next_key())
                     results_export["Heteroskedastisite"] = df_res
 
         elif test_d == "Otokorelasyon — Durbin-Watson":
@@ -946,7 +963,7 @@ with tab4:
             df_res = pd.DataFrame(rows)
             st.subheader("Durbin-Watson Otokorelasyon Testi")
             st.caption("DW ≈ 2 → Otokorelasyon yok  |  DW < 1.5 → Pozitif  |  DW > 2.5 → Negatif")
-            st.dataframe(df_res, use_container_width=True, hide_index=True)
+            st.dataframe(df_res, width="stretch", hide_index=True)
             results_export["DurbinWatson"] = df_res
 
         elif test_d == "Otokorelasyon — Ljung-Box":
@@ -963,17 +980,17 @@ with tab4:
             res_lb = res_lb.round(4)
             st.subheader(f"Ljung-Box Testi — {var_lb}")
             st.caption("H0: Belirtilen gecikmeye kadar otokorelasyon yoktur")
-            st.dataframe(res_lb, use_container_width=True, hide_index=True)
+            st.dataframe(res_lb, width="stretch", hide_index=True)
 
             fig_lb = go.Figure(go.Bar(
                 x=res_lb["Lag"], y=res_lb["p-value"],
-                marker_color=["#e57373" if p<=alpha else "#4fc3f7" for p in res_lb["p-value"]],
+                marker_color=["#e57373" if p<=alpha else "#CDAE7A" for p in res_lb["p-value"]],
                 name="p-value"
             ))
             fig_lb.add_hline(y=alpha, line_color="#f3b235", line_dash="dash",
                              annotation_text=f"α={alpha}", annotation_font=dict(color="#f3b235",size=10))
             fig_lb.update_layout(**{**LAYOUT,"height":260,"xaxis_title":"Lag","yaxis_title":"p-value"})
-            st.plotly_chart(fig_lb, use_container_width=True, key=_next_key())
+            st.plotly_chart(fig_lb, width="stretch", key=_next_key())
             results_export["LjungBox"] = res_lb
 
         elif test_d == "Q-Q Grafiği":
@@ -984,19 +1001,21 @@ with tab4:
                 (osm, osr), (slope, intercept, _) = sci_stats.probplot(s)
                 fig_qq = go.Figure()
                 fig_qq.add_trace(go.Scatter(x=osm, y=osr, mode="markers",
-                    marker=dict(color="#4fc3f7",size=4,opacity=0.7), name="Gözlemler"))
+                    marker=dict(color="#CDAE7A",size=4,opacity=0.7), name="Gözlemler"))
                 line_y = slope * np.array([osm[0], osm[-1]]) + intercept
                 fig_qq.add_trace(go.Scatter(x=[osm[0],osm[-1]], y=line_y,
                     mode="lines", line=dict(color="#f3b235",dash="dash",width=1.5), name="Normal"))
                 fig_qq.update_layout(**{**LAYOUT,"height":240,
-                    "title":dict(text=var, font=dict(size=11,color="#7ab8d4")),
+                    "title":dict(text=var, font=dict(size=11,color="#A4A7AA")),
                     "xaxis_title":"Teorik Kantiller","yaxis_title":"Örneklem Kantilleri",
                     "margin":dict(l=40,r=8,t=40,b=32),"showlegend":False})
                 with cols_qq[i % len(cols_qq)]:
-                    st.plotly_chart(fig_qq, use_container_width=True, key=_next_key())
+                    st.plotly_chart(fig_qq, width="stretch", key=_next_key())
 
         if results_export:
             excel_bytes = df_to_excel(results_export)
             st.download_button("⬇️ Excel'e Aktar", data=excel_bytes,
                                file_name="dagilim_analizleri.xlsx",
                                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+
+st.markdown(alt_bilgi_html(), unsafe_allow_html=True)
